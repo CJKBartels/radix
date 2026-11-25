@@ -114,6 +114,15 @@ describe('Polynomial constructor', () => {
     input.push(t(5n))
     expectTerms(poly, [['1', { x: 1 }]])
   })
+
+  it('does not change the array it was built from', () => {
+    // The other direction: building a polynomial must not sort or overwrite the caller's array.
+    const x = t(1n, { x: 1 })
+    const seven = t(7n)
+    const input = [x, seven, x]
+    new Polynomial(input)
+    expect(input).toEqual([x, seven, x])
+  })
 })
 
 describe('Polynomial.isZero and equals', () => {

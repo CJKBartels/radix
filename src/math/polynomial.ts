@@ -4,7 +4,7 @@ class Polynomial {
     readonly terms: Term[]
 
     constructor(terms: Term[]) {
-        const sorted = terms.sort((a, b) => a.compareTo(b))
+        const sorted = [...terms].sort((a, b) => a.compareTo(b))
 
         for (let i = 0; i < sorted.length - 1; i++) {
             const currentTerm = sorted[i]
