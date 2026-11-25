@@ -15,7 +15,12 @@ class Term {
 
     constructor(coefficient: Fraction, powers: Record<string, number>) {
         this.coefficient = coefficient
-        this.powers = Object.fromEntries(Object.entries(powers).filter(([_, power]) => power !== 0).sort((a, b) => comparePowers(a, b)))
+        this.powers = Object.fromEntries(Object.entries(powers).filter(([_, power]) => {
+            if (!Number.isInteger(power) || power < 0 || power === Infinity) {
+                throw new Error("Powers must be positive whole numbers")
+            }
+            return power !== 0
+        }).sort((a, b) => comparePowers(a, b)))
     }
 
     totalPower(): number {

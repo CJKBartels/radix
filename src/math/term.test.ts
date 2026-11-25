@@ -237,3 +237,24 @@ describe('Term.divide', () => {
     expect([b.coefficient.toString(), b.powers]).toEqual(['2', { x: 1 }])
   })
 })
+
+describe('Term rejects powers that are not positive whole numbers', () => {
+  // 1/x and √x are not polynomial terms. Checked after powers of 0 are dropped.
+  it('rejects a negative power', () => {
+    expect(() => new Term(new Fraction(1n), { x: -1 })).toThrow('Powers must be positive whole numbers')
+    expect(() => new Term(new Fraction(1n), { x: 1, y: -2 })).toThrow('Powers must be positive whole numbers')
+  })
+
+  it('rejects a fractional power', () => {
+    expect(() => new Term(new Fraction(1n), { x: 0.5 })).toThrow('Powers must be positive whole numbers')
+  })
+
+  it('rejects Infinity and NaN', () => {
+    expect(() => new Term(new Fraction(1n), { x: Infinity })).toThrow('Powers must be positive whole numbers')
+    expect(() => new Term(new Fraction(1n), { x: NaN })).toThrow('Powers must be positive whole numbers')
+  })
+
+  it('still accepts a power of 0 and drops it', () => {
+    expect(new Term(new Fraction(1n), { x: 0, y: 2 }).powers).toEqual({ y: 2 })
+  })
+})
