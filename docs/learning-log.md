@@ -3,6 +3,15 @@
 Design decisions and lessons from working in this codebase.
 Newest entries at the top.
 
+## 2026-11-25 — Parser: math.js (final)
+
+- **Tags:** choice-parser, research-input
+- **Task:** finalize the parser choice that the 2026-10-02 entry left tentative.
+- **Decision:** math.js with `number: 'Fraction'`. It had already passed every test input in the 2026-10-02 spike: `2x`, `3(x+1)`, `^`, exact decimals, and `=` (handled by splitting the text on it). A Compute Engine spike was started (`spikes/compute_engine/try.js`) but never run against those inputs.
+- **Alternatives considered:** Compute Engine was not compared, because the project is behind schedule. math.js already met every requirement, so a comparison could only confirm it or turn up something slightly nicer. It couldn't unblock anything. Other libraries: see the 2026-10-02 entry.
+- **Lesson:** once one option passes every requirement, more comparison only pays off if its result could change the decision. Choosing the first option that's good enough, instead of searching for the best, is called *satisficing*.
+- **Revisit:** if the converter runs into a math.js tree it can't handle. The paper should say plainly that Compute Engine wasn't compared. The converter keeps math.js's tree types out of the rest of the code (the *anti-corruption layer*), so switching parsers later only means rewriting the converter.
+
 ## 2026-10-13 — Polynomial: storage shape and rules
 
 - **Tags:** design
