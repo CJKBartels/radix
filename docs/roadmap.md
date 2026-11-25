@@ -2,7 +2,7 @@
 
 Build order for the polynomial solver. Phases follow dependencies (what has to exist before what) and risk (uncertain work early). This replaces the topic-based order in the proposal's outline.
 
-**Current phase:** 2 (phase 1's parser spike and answer storage are still open)
+**Current phase:** 2, heading straight for the phase 3 walking skeleton (`Polynomial.pow` → converter → page). Derivative and GCD move to phase 5, where they're first needed. Answer storage is still open; the skeleton shows quadratic roots as decimals until it's decided.
 
 **Every phase:** write tests alongside the code, and add a `/log` entry for each design decision. The final paper is assembled from the learning log.
 

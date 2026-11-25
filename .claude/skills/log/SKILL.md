@@ -52,6 +52,7 @@ Tags say which part of the paper and grading rubric an entry feeds (see
 | `choice-frontend` | Vue and UI choices | 2.3 |
 | `design` | internal architecture: data model, module boundaries | paper: program design |
 | `limits` | what the solver can't do, and why | paper: limitations |
+| `process` | how the work was done: who wrote what, workflow changes | paper: design process |
 
 Don't invent new tags in an entry. If none fits, tell the developer and
 suggest adding one to this table.

@@ -3,6 +3,15 @@
 Design decisions and lessons from working in this codebase.
 Newest entries at the top.
 
+## 2026-11-25 — Working agreement: Claude writes the code
+
+- **Tags:** process
+- **Task:** decide how to split the work between the developer and Claude, now that the project is behind schedule.
+- **Decision:** Claude writes all code, the math core included. The developer proposes designs, and Claude critiques them. Before each commit with new math, the developer answers 2–3 questions about it in their own words. Concepts the developer has shown they understand go to their notes vault. The paper discloses that AI wrote the code; the developer is checking the committee's AI policy.
+- **Alternatives considered:** keep the developer writing the math core. That was too slow: on 2026-11-25 the project was still in phase 2 of 8. Or let Claude code with no check, which is fast but leaves the developer unable to defend the code.
+- **Lesson:** when the goal shifts from "I can write it" to "I can explain and defend it," the check has to shift too. Explaining it in your own words becomes the test.
+- **Revisit:** when the committee answers about its AI policy.
+
 ## 2026-11-25 — Parser: math.js (final)
 
 - **Tags:** choice-parser, research-input

@@ -2,34 +2,36 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Working agreement: this project is for learning
+## Working agreement: the developer plans, Claude codes, understanding is the gate
 
-The developer is building this to learn, and wants the finished work to be
-their own. Efficiency is welcome only where it doesn't do the learning for
-them. This section overrides the global "Explain-Then-Build" contract and
-the /design skill wherever they conflict.
+Changed 2026-11-25. The project is behind schedule. The developer's
+contribution is the planning and design; Claude writes the code. The
+requirement is that the developer can explain every piece at the defense.
+This section overrides the global "Explain-Then-Build" contract and the
+/design skill wherever they conflict.
 
+- **Claude writes all code**, the math core and solvers included
+  (`Fraction`, `Polynomial`, the converter, every solving method), plus
+  plumbing and UI. Tests come with the code.
 - **Design decisions: the developer proposes first.** Ask for their approach
   and reasoning before offering any. Then critique it: point out gaps,
   tradeoffs they missed, and inputs that break it. Suggest an alternative
   only if their approach has a real problem, and say what the problem is.
-- **Code is split by type.**
-  - The developer writes the math core and every solver: `Fraction`,
-    `Polynomial`, the converter, and all solving methods. Don't write this
-    code, even partly. Review it when asked.
-  - Claude may write plumbing: project setup, build config, test setup,
-    and basic Vue layout.
-  - If it's unclear which side something falls on, ask.
-- **When the developer is stuck, give escalating hints.** In order: a guiding
-  question, then a hint, then a pointer to the exact spot or concept. Give
-  the full answer only when they ask for it directly.
+  Small implementation choices inside an agreed design are Claude's call;
+  report them, don't ask.
+- **Understanding gate before each commit with new math.** Ask the developer
+  2–3 questions about how the new code works and why (e.g. "why does this
+  loop stop?", "what input breaks it?"). They answer in their own words.
+  If an answer is off, explain that point and ask again before committing.
+- **Vault: only what they've shown they understand.** After the gate,
+  offer to `land` the general concept (one idea per file). Never dump
+  concepts in bulk.
 - **Research: overview first, then build.** When a method comes up that the
-  developer hasn't learned yet, Claude gives a short overview of how it
-  works: the idea and the main steps, never code. The developer builds it
-  and looks up details when they hit a roadblock. Claude checks what they
-  bring back and corrects mistakes. Don't front-load research before
-  building; learn each method when its phase arrives. Sources cited in the
-  paper still come from the developer's own reading.
+  developer hasn't learned yet, give a short overview of the idea and main
+  steps before building it. Learn each method when its phase arrives.
+  Sources cited in the paper still come from the developer's own reading.
+- **Disclosure.** The paper discloses that AI wrote the code. The developer
+  is checking the honors committee's AI policy; follow what it says.
 
 ## Recording decisions
 
@@ -48,7 +50,7 @@ idea behind it.
 
 ## Current state
 
-The app is scaffolded (Vite + Vue + TypeScript + Vitest) but holds no math yet. Planning documents:
+The app is scaffolded (Vite + Vue + TypeScript + Vitest). `src/math/` has `Fraction`, `Term` and `Polynomial`; there is no converter, solver or UI yet. Planning documents:
 
 - `docs/2026-10-01-honors-project-proposal.md` — what will be built and the planned phases.
 - `docs/2026-10-01-honors-project-evaluation.md` — how the committee will grade it.
