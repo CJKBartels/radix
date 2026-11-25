@@ -91,6 +91,8 @@ class Polynomial {
         if (aV.some(v => v !== aV[0])) throw new Error("Division supports only one variable")
 
         let quotient: Polynomial = Polynomial.zeroPolynomial()
+        // Safe to start from `this` itself: a Polynomial never changes, and the loop only reassigns `remainder`.
+        // eslint-disable-next-line @typescript-eslint/no-this-alias
         let remainder: Polynomial = this
 
         while (remainder.degree() >= divisor.degree()) {
