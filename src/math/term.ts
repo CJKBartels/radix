@@ -69,7 +69,7 @@ class Term {
 
         for (const entry of Object.entries(other.powers)) {
             powers[entry[0]] = (powers[entry[0]] ?? 0) - entry[1]
-            if (powers[entry[0]] < 0) throw ('Term does not divide evenly')
+            if (powers[entry[0]] < 0) throw new Error("Term does not divide evenly")
         }
 
         return new Term(c, powers)

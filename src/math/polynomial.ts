@@ -64,7 +64,7 @@ class Polynomial {
     }
 
     leadingTerm(): Term {
-        if (this.terms.length == 0) throw ("Zero polynomial has no leading term")
+        if (this.terms.length == 0) throw new Error("Zero polynomial has no leading term")
         return this.terms[0]
     }
 
@@ -73,22 +73,25 @@ class Polynomial {
     }
 
     divide(divisor: Polynomial): { quotient: Polynomial, remainder: Polynomial } {
+        if (divisor.terms.length === 0) throw new Error("Cannot divide by zero");
+
         if (this.terms.length === 0)
             return { quotient: Polynomial.zeroPolynomial(), remainder: Polynomial.zeroPolynomial() }
 
-        if (divisor.terms.length === 0) throw ("Cannot divide by zero");
         const tV = this.terms.reduce<string[]>((acc, cv) =>
             [...acc, ...Object.keys(cv.powers)]
             , [])
-        if (tV.some(v => v !== tV[0])) throw ("Division supports only one variable")
 
         const dV = divisor.terms.reduce<string[]>((acc, cv) =>
             [...acc, ...Object.keys(cv.powers)]
             , [])
-        if (dV.some(v => v !== tV[0])) throw ("Division supports only one variable")
+
+        const aV = [...tV, ...dV]
+
+        if (aV.some(v => v !== aV[0])) throw new Error("Division supports only one variable")
 
         let quotient: Polynomial = Polynomial.zeroPolynomial()
-        let remainder: Polynomial = this.add(Polynomial.zeroPolynomial())
+        let remainder: Polynomial = this
 
         while (remainder.degree() >= divisor.degree()) {
             const leadDiv = remainder.leadingTerm().divide(divisor.leadingTerm())

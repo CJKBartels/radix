@@ -319,16 +319,42 @@ describe('Polynomial.divide', () => {
     expect(remainder.degree()).toBeLessThan(divisor.degree())
   })
 
+  it('divides a constant by a polynomial of higher degree', () => {
+    // 5 ÷ x = 0, remainder 5. The dividend has no variables, the divisor has one: still one variable in total.
+    const { quotient, remainder } = p(t(5n)).divide(p(t(1n, { x: 1 })))
+    expect(quotient.isZero()).toBe(true)
+    expectTerms(remainder, [['5', {}]])
+  })
+
+  it('divides a constant by a constant', () => {
+    // 5 ÷ 2 = 5/2, remainder 0. No variables anywhere.
+    const { quotient, remainder } = p(t(5n)).divide(p(t(2n)))
+    expectTerms(quotient, [['5/2', {}]])
+    expect(remainder.isZero()).toBe(true)
+  })
+
   it('throws when dividing by zero', () => {
     expect(() => p(t(1n, { x: 1 })).divide(p())).toThrow('Cannot divide by zero')
   })
 
+  it('throws when dividing zero by zero', () => {
+    // The zero-divisor check must run before the zero-dividend shortcut.
+    expect(() => p().divide(p())).toThrow('Cannot divide by zero')
+  })
+
   it('throws when more than one variable is involved', () => {
-    // (x + y) ÷ x would loop forever. Multi-variable division waits for phase 7.
+    // Multi-variable division waits for phase 7. Without this guard, (x + y) ÷ x would reach
+    // Term.divide and fail there with a less helpful message.
+    // Two variables in the dividend:
     expect(() => p(t(1n, { x: 1 }), t(1n, { y: 1 })).divide(p(t(1n, { x: 1 })))).toThrow(
       'Division supports only one variable',
     )
+    // One variable on each side:
     expect(() => p(t(1n, { x: 2 })).divide(p(t(1n, { y: 1 })))).toThrow('Division supports only one variable')
+    // Two variables in the divisor only: x² ÷ (x + y)
+    expect(() => p(t(1n, { x: 2 })).divide(p(t(1n, { x: 1 }), t(1n, { y: 1 })))).toThrow(
+      'Division supports only one variable',
+    )
   })
 
   it('never changes the polynomials it was called on', () => {
