@@ -1,3 +1,4 @@
+import Fraction from "./fraction.js"
 import Term from "./term.js"
 
 class Polynomial {
@@ -56,6 +57,21 @@ class Polynomial {
         }
 
         return new Polynomial(terms)
+    }
+
+    // Raises the polynomial to a whole-number power by multiplying it by itself:
+    // (x + 1).pow(2) is (x + 1)(x + 1) = x² + 2x + 1. The converter uses this to expand `^`.
+    pow(exponent: number): Polynomial {
+        if (!Number.isInteger(exponent) || exponent < 0) {
+            throw new Error("Exponent must be a whole number 0 or above")
+        }
+
+        // Anything to the power 0 is 1. That includes 0⁰, the usual convention in algebra.
+        let result = new Polynomial([new Term(new Fraction(1n), {})])
+        for (let i = 0; i < exponent; i++) {
+            result = result.multiply(this)
+        }
+        return result
     }
 
     degree(): number {

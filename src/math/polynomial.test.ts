@@ -252,6 +252,66 @@ describe('Polynomial.degree and leadingTerm', () => {
   })
 })
 
+describe('Polynomial.pow', () => {
+  const xPlus1 = p(t(1n, { x: 1 }), t(1n))
+
+  it('squares a binomial', () => {
+    // (x + 1)² = x² + 2x + 1
+    expectTerms(xPlus1.pow(2), [
+      ['1', { x: 2 }],
+      ['2', { x: 1 }],
+      ['1', {}],
+    ])
+  })
+
+  it('cubes a binomial in two variables', () => {
+    // (x − y)³ = x³ − 3x²y + 3xy² − y³
+    expectTerms(p(t(1n, { x: 1 }), t(-1n, { y: 1 })).pow(3), [
+      ['1', { x: 3 }],
+      ['-3', { x: 2, y: 1 }],
+      ['3', { x: 1, y: 2 }],
+      ['-1', { y: 3 }],
+    ])
+  })
+
+  it('keeps fraction coefficients exact', () => {
+    // (x/2)² = x²/4
+    expectTerms(p(t(new Fraction(1n, 2n), { x: 1 })).pow(2), [['1/4', { x: 2 }]])
+  })
+
+  it('returns the polynomial itself for power 1', () => {
+    expect(xPlus1.pow(1).equals(xPlus1)).toBe(true)
+  })
+
+  it('returns 1 for power 0, including 0⁰', () => {
+    expectTerms(xPlus1.pow(0), [['1', {}]])
+    expectTerms(p().pow(0), [['1', {}]])
+  })
+
+  it('returns 0 for the zero polynomial to a positive power', () => {
+    expect(p().pow(3).isZero()).toBe(true)
+  })
+
+  it('gives the degree times the power', () => {
+    // A degree-2 polynomial to the 5th power has degree 10.
+    expect(p(t(1n, { x: 2 }), t(1n)).pow(5).degree()).toBe(10)
+  })
+
+  it('rejects negative and fractional powers', () => {
+    // x⁻¹ and x^½ are not polynomials.
+    expect(() => xPlus1.pow(-1)).toThrow('Exponent must be a whole number 0 or above')
+    expect(() => xPlus1.pow(0.5)).toThrow('Exponent must be a whole number 0 or above')
+  })
+
+  it('never changes the polynomial it was called on', () => {
+    xPlus1.pow(3)
+    expectTerms(xPlus1, [
+      ['1', { x: 1 }],
+      ['1', {}],
+    ])
+  })
+})
+
 describe('Polynomial.divide', () => {
   it('divides exactly', () => {
     // (x² + 3x + 2) ÷ (x + 1) = x + 2, remainder 0
