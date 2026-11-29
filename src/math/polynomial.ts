@@ -2,9 +2,12 @@ import Fraction from "./fraction.js"
 import Term from "./term.js"
 
 class Polynomial {
-    readonly terms: Term[]
+    // `readonly Term[]` is an array with no push, sort or index assignment.
+    // (`readonly` before the name alone would only stop `poly.terms = ...`, not changes to the array.)
+    readonly terms: readonly Term[]
 
-    constructor(terms: Term[]) {
+    // Takes a read-only array too, so a polynomial can pass its own `terms` to a new Polynomial.
+    constructor(terms: readonly Term[]) {
         const sorted = [...terms].sort((a, b) => a.compareTo(b))
 
         for (let i = 0; i < sorted.length - 1; i++) {

@@ -11,9 +11,12 @@ function comparePowers(a: [string, number], b: [string, number]): number {
 
 class Term {
     readonly coefficient: Fraction
-    readonly powers: Record<string, number>
+    // Readonly<...> makes every key read-only, so `term.powers.x = 9` is a type error.
+    // (`readonly` on the line alone would only stop `term.powers = ...`, not changes inside the object.)
+    readonly powers: Readonly<Record<string, number>>
 
-    constructor(coefficient: Fraction, powers: Record<string, number>) {
+    // Takes read-only powers too, so a term can pass its own `powers` to a new Term (see negate).
+    constructor(coefficient: Fraction, powers: Readonly<Record<string, number>>) {
         this.coefficient = coefficient
         this.powers = Object.fromEntries(Object.entries(powers).filter(([_, power]) => {
             if (!Number.isInteger(power) || power < 0 || power === Infinity) {
