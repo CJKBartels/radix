@@ -3,6 +3,15 @@
 Design decisions and lessons from working in this codebase.
 Newest entries at the top.
 
+## 2026-12-20 — Converter: equation text to one Polynomial
+
+- **Tags:** design, choice-parser, limits
+- **Task:** decide how typed equations become a `Polynomial`, and which input to reject.
+- **Decision:** split the text on `=`, parse each side with math.js, and return left minus right. The converter walks the parse tree and turns every node into a `Polynomial`, children before parents, so each operator is just a `Polynomial` method. Only listed node types and operators are accepted. Divisors and exponents must work out to a number. Only `converter.ts` uses math.js. Checked: `3(x+1)^2 = 2x - 0.5` gives `3x² + 4x + 7/2`.
+- **Alternatives considered:** listing what to reject instead (anything we forgot would slip through). Cancelling when a division comes out even (can create a fake solution: `x^2/x = 0` would give `x = 0`, where the original is undefined). `Polynomial.divide` for dividing by numbers (it handles one variable only, so `(x + y)/2` would fail).
+- **Lesson:** simplifying an equation can lose a condition it carried, such as "x can't be 0". Answers that break the lost condition are called *extraneous solutions*.
+- **Revisit:** `x(x + 1)` is rejected, because math.js reads it as calling a function named `x`. The user has to type `x*(x + 1)`. Also, `pi`, `e` and `i` are treated as variables.
+
 ## 2026-11-25 — Working agreement: Claude writes the code
 
 - **Tags:** process

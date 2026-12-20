@@ -2,7 +2,7 @@
 
 Build order for the polynomial solver. Phases follow dependencies (what has to exist before what) and risk (uncertain work early). This replaces the topic-based order in the proposal's outline.
 
-**Current phase:** 2, heading straight for the phase 3 walking skeleton (`Polynomial.pow` → converter → page). Derivative and GCD move to phase 5, where they're first needed. Answer storage is still open; the skeleton shows quadratic roots as decimals until it's decided.
+**Current phase:** 3, the walking skeleton. The converter is done; next are the linear and quadratic solver and the page. Derivative and GCD move to phase 5, where they're first needed. Answer storage is still open; the skeleton shows quadratic roots as decimals until it's decided.
 
 **Every phase:** write tests alongside the code, and add a `/log` entry for each design decision. The final paper is assembled from the learning log.
 
@@ -26,11 +26,11 @@ Build order for the polynomial solver. Phases follow dependencies (what has to e
 - ✅ Scope per problem type: one variable Tier 2, linear systems Tier 3, non-linear systems resultants with Gröbner bases as a goal (see learning log).
 - Research methods for non-linear systems: resultants (chosen) and Gröbner bases (goal). This is the riskiest part of the project, so it's researched now even though it's built last. The research should say whether Gröbner looks realistic; if not, iterated resultants are the fallback.
 
-## Phase 2 — Core math (no UI)
+## Phase 2 — Core math (no UI) ✅
 
 - ✅ `Fraction`: exact arithmetic on `BigInt` numerator/denominator, with tests.
-- `Polynomial`: add, multiply, raise to a power, degree, divide with remainder, derivative, GCD (Euclid's algorithm). Coefficients are reached only through `Fraction` functions, so approximate coefficients can be swapped in later for back-substitution.
-- Converter: parser tree → `Polynomial` (moves everything to one side, then expands).
+- ✅ `Polynomial`: add, multiply, raise to a power, degree, divide with remainder. Coefficients are reached only through `Fraction` functions, so approximate coefficients can be swapped in later for back-substitution.
+- ✅ Converter: parser tree → `Polynomial` (expands each side, then moves everything to one side). See the learning log entry "Converter: equation text to one Polynomial".
 
 ## Phase 3 — Walking skeleton
 
@@ -45,6 +45,7 @@ Build order for the polynomial solver. Phases follow dependencies (what has to e
 
 ## Phase 5 — One variable, exact, plus the toggle
 
+- `Polynomial`: derivative and GCD (Euclid's algorithm), moved here from phase 2.
 - Square-free decomposition (keeps repeat counts; compare with Yun's algorithm), fraction roots (rational root theorem), factoring found roots out, exact radical output, factored-form display.
 - Substitution tricks (`y = x^2`), limited to answers in shapes we already handle.
 - Logic that decides whether an exact answer is possible.
