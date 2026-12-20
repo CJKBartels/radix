@@ -50,7 +50,7 @@ idea behind it.
 
 ## Current state
 
-The app is scaffolded (Vite + Vue + TypeScript + Vitest). `src/math/` has `Fraction`, `Term` and `Polynomial`; there is no converter, solver or UI yet. Planning documents:
+The app is scaffolded (Vite + Vue + TypeScript + Vitest). For what's built and what's next, see `docs/roadmap.md`. Planning documents:
 
 - `docs/2026-10-01-honors-project-proposal.md` — what will be built and the planned phases.
 - `docs/2026-10-01-honors-project-evaluation.md` — how the committee will grade it.
