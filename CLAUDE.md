@@ -57,7 +57,7 @@ The app is scaffolded (Vite + Vue + TypeScript + Vitest). For what's built and w
 - `docs/learning-log.md` — design decisions and lessons, newest first. Entries are added with `/log` (`.claude/skills/log/`).
 - `docs/roadmap.md` — build order by phase, with the current phase marked. Follow it over the proposal's outline.
 
-Layout: `src/math/` holds the math core and solvers (no Vue imports; see its README). `src/App.vue` and `src/main.ts` are the UI. `spikes/` holds throwaway experiments with their own `package.json`, outside the app.
+Layout: `src/math/` holds the math core and solvers (no Vue imports; see its README). `tests/` holds the tests, in the same folder structure as `src/`. `src/App.vue` and `src/main.ts` are the UI. `spikes/` holds throwaway experiments with their own `package.json`, outside the app.
 
 ## Commands
 
@@ -65,7 +65,7 @@ Layout: `src/math/` holds the math core and solvers (no Vue imports; see its REA
 - `npm run dev` — start the app at http://localhost:5173.
 - `npm test` — run all tests, re-running on every file change.
 - `npx vitest run` — run all tests once.
-- `npx vitest run src/math/fraction.test.ts` — run one test file.
+- `npx vitest run tests/math/fraction.test.ts` — run one test file.
 - `npx vitest run -t "adds"` — run only tests whose name contains "adds".
 - `npm run typecheck` — check TypeScript types. Tests and the dev server do NOT check types (they strip them), so run this before committing.
 - `npm run lint` — run ESLint on the whole project (`npx eslint --fix .` applies automatic fixes). VS Code also formats and applies ESLint fixes on save (`.vscode/settings.json`).

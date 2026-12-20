@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import Fraction from './fraction'
-import Polynomial from './polynomial'
-import Term from './term'
+import Fraction from '../../src/math/fraction'
+import Polynomial from '../../src/math/polynomial'
+import Term from '../../src/math/term'
 
 // Shorthand for one term: t(3n, { x: 2, y: 1 }) is 3x²y. A Fraction works too: t(new Fraction(1n, 2n), { x: 1 }) is x/2.
 function t(coefficient: bigint | Fraction, powers: Record<string, number> = {}): Term {

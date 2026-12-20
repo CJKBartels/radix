@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import Fraction from './fraction'
-import Term from './term'
+import Fraction from '../../src/math/fraction'
+import Term from '../../src/math/term'
 
 describe('Term constructor', () => {
   it('keeps the coefficient it is given', () => {

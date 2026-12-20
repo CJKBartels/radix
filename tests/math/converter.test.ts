@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseEquation } from './converter'
+import { parseEquation } from '../../src/math/converter'
 
 function expectTerms(text: string, expected: [string, Record<string, number>][]) {
   const poly = parseEquation(text)
