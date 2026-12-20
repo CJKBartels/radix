@@ -2,7 +2,7 @@
 
 Build order for the polynomial solver. Phases follow dependencies (what has to exist before what) and risk (uncertain work early). This replaces the topic-based order in the proposal's outline.
 
-**Current phase:** 3, the walking skeleton. The converter is done; next are the linear and quadratic solver and the page. Derivative and GCD move to phase 5, where they're first needed. Answer storage is still open; the skeleton shows quadratic roots as decimals until it's decided.
+**Current phase:** 3. The walking skeleton works; what's left is deciding how users enter math (see open questions). Derivative and GCD move to phase 5, where they're first needed.
 
 **Every phase:** write tests alongside the code, and add a `/log` entry for each design decision. The final paper is assembled from the learning log.
 
@@ -21,7 +21,7 @@ Build order for the polynomial solver. Phases follow dependencies (what has to e
 
 - ✅ Language for the math: TypeScript (switched from JavaScript before any math code existed). Pivot a single solver to C++/WebAssembly only if a realistic input takes over about a second (see learning log).
 - ✅ Parser: math.js. It passed every test input (`2x`, `3(x+1)`, `^`, `=`, decimals). The Compute Engine comparison was skipped to save time (see learning log).
-- Decide how answers are stored: exact roots (`√2`), complex numbers, approximations, and the exact/approximate toggle.
+- Decide how answers are stored. ✅ Result and root kinds, with radicals planned as `a + b√c` (see the learning log entry "Solver results: labelled kinds at two levels"). Still open: complex numbers (phase 4) and the exact/approximate toggle (phase 5).
 - ✅ One-variable solve chain: square-free factorization → Rational Root Theorem + deflation loop → by degree left: 0 done, 1 `−b/a`, 2 quadratic formula, 3+ Muller (see learning log).
 - ✅ Scope per problem type: one variable Tier 2, linear systems Tier 3, non-linear systems resultants with Gröbner bases as a goal (see learning log).
 - Research methods for non-linear systems: resultants (chosen) and Gröbner bases (goal). This is the riskiest part of the project, so it's researched now even though it's built last. The research should say whether Gröbner looks realistic; if not, iterated resultants are the fallback.
@@ -34,7 +34,7 @@ Build order for the polynomial solver. Phases follow dependencies (what has to e
 
 ## Phase 3 — Walking skeleton
 
-- A minimal Vue page: type an equation → parse → convert → solve linear and quadratic in one variable → display the answer.
+- ✅ A minimal Vue page: type an equation → parse → convert → solve linear and quadratic in one variable → display the answer.
 - Rough, but connected from input box to displayed answer. Every later phase adds to a working app.
 
 ## Phase 4 — One variable, approximate

@@ -3,6 +3,24 @@
 Design decisions and lessons from working in this codebase.
 Newest entries at the top.
 
+## 2026-12-20 — Solver results: labelled kinds at two levels
+
+- **Tags:** design, limits
+- **Task:** decide what the solver returns, so the page can tell apart roots, "every number works", "no solution" and "can't solve this yet".
+- **Decision:** every result has a `kind`: `roots`, `everyNumber`, `noSolution` or `unsupported` (with a reason). Each root has its own `kind`: `fraction` or `decimal` for now. Planned for phase 5: a `radical` root stored as `a + b√c`, which covers every root of a quadratic with fraction coefficients.
+- **Alternatives considered:** returning polynomials (can't hold √2 or say "every number works"). A plain list of numbers (an empty list could mean "no solution" or "can't solve yet"). Labelling the whole result as radical (`x^3 - 2x = 0` has both fraction and radical roots). Storing equations as trees too (`x + x` and `2x` would be different shapes, so every solver would have to simplify first).
+- **Lesson:** when a function can end in different ways, give each one a name instead of hiding it in a special value. In TypeScript this is a *discriminated union*, and the compiler can report a case nobody handled.
+- **Revisit:** complex roots in phase 4, radicals in phase 5, answers with a free variable (`x = 2 − y`) in phase 6. Roots inside roots are still undecided.
+
+## 2026-12-20 — Quadratics: avoiding lost digits
+
+- **Tags:** research-solving, limits
+- **Task:** compute decimal roots of a quadratic without losing accuracy.
+- **Decision:** if the square root is exact, return exact fractions. Otherwise use the quadratic formula only for the root where `−b` and the square root add up, and get the other by dividing `c` by it, since the roots of `x² + bx + c` multiply to `c`. Checked: for `x^2 - 100000000x + 1 = 0`, the plain formula gives a small root of 7.45e-9, and this gives 1e-8.
+- **Alternatives considered:** the plain formula for both roots (about 25% off in that example).
+- **Lesson:** subtracting two nearly equal decimals leaves mostly rounding error (*catastrophic cancellation*). Rearranging the formula can avoid the subtraction.
+- **Revisit:** numbers too large or small for a JavaScript decimal are reported as unsupported.
+
 ## 2026-12-20 — Converter: equation text to one Polynomial
 
 - **Tags:** design, choice-parser, limits
