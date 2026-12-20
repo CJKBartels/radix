@@ -252,6 +252,26 @@ describe('Polynomial.degree and leadingTerm', () => {
   })
 })
 
+describe('Polynomial.isConstant and constantValue', () => {
+  it('treats a lone number as a constant', () => {
+    const half = p(t(new Fraction(1n, 2n)))
+    expect(half.isConstant()).toBe(true)
+    expect(half.constantValue().toString()).toBe('1/2')
+  })
+
+  it('treats the zero polynomial as the constant 0', () => {
+    expect(p().isConstant()).toBe(true)
+    expect(p().constantValue().isZero()).toBe(true)
+  })
+
+  it('does not treat anything with a variable as a constant', () => {
+    const y = p(t(1n, { y: 1 }))
+    expect(y.isConstant()).toBe(false)
+    expect(p(t(1n, { x: 1 }), t(1n)).isConstant()).toBe(false)
+    expect(() => y.constantValue()).toThrow('Polynomial is not a constant')
+  })
+})
+
 describe('Polynomial.pow', () => {
   const xPlus1 = p(t(1n, { x: 1 }), t(1n))
 

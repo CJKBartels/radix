@@ -82,6 +82,17 @@ class Polynomial {
         return this.terms[0].totalPower()
     }
 
+    isConstant(): boolean {
+        // The zero polynomial's degree is −Infinity, not 0.
+        return this.isZero() || this.degree() === 0
+    }
+
+    constantValue(): Fraction {
+        if (!this.isConstant()) throw new Error("Polynomial is not a constant")
+        if (this.isZero()) return new Fraction(0n)
+        return this.terms[0].coefficient
+    }
+
     leadingTerm(): Term {
         if (this.terms.length == 0) throw new Error("Zero polynomial has no leading term")
         return this.terms[0]
