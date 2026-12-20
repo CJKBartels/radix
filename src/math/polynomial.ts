@@ -93,6 +93,10 @@ class Polynomial {
         return this.terms[0].coefficient
     }
 
+    variables(): string[] {
+        return [...new Set(this.terms.flatMap(term => Object.keys(term.powers)))].sort()
+    }
+
     leadingTerm(): Term {
         if (this.terms.length == 0) throw new Error("Zero polynomial has no leading term")
         return this.terms[0]

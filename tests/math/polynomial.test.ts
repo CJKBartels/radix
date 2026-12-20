@@ -272,6 +272,17 @@ describe('Polynomial.isConstant and constantValue', () => {
   })
 })
 
+describe('Polynomial.variables', () => {
+  it('lists each variable once, in alphabetical order', () => {
+    expect(p(t(1n, { y: 1 }), t(1n, { x: 2, y: 1 }), t(3n)).variables()).toEqual(['x', 'y'])
+  })
+
+  it('is empty for a constant', () => {
+    expect(p(t(5n)).variables()).toEqual([])
+    expect(p().variables()).toEqual([])
+  })
+})
+
 describe('Polynomial.pow', () => {
   const xPlus1 = p(t(1n, { x: 1 }), t(1n))
 

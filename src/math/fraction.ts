@@ -12,6 +12,21 @@ function gcdBig(a: bigint, b: bigint): bigint {
     return a;
 }
 
+// Largest whole number whose square is at most `value`, by Newton's method.
+// Math.sqrt would lose digits on big values.
+function sqrtBig(value: bigint): bigint {
+    if (value < 2n) return value;
+
+    let guess = value;
+    let next = (guess + 1n) / 2n;
+    while (next < guess) {
+        guess = next;
+        next = (guess + value / guess) / 2n;
+    }
+
+    return guess;
+}
+
 class Fraction {
     readonly numerator: bigint;
     readonly denominator: bigint;
@@ -93,6 +108,20 @@ class Fraction {
         } else {
             return 0;
         }
+    }
+
+    // The exact square root, or null when it isn't a fraction (√2) or isn't real (√−1).
+    sqrt(): Fraction | null {
+        if (this.numerator < 0n) return null;
+
+        const numerator = sqrtBig(this.numerator);
+        const denominator = sqrtBig(this.denominator);
+        const isExact = numerator * numerator === this.numerator && denominator * denominator === this.denominator;
+        return isExact ? new Fraction(numerator, denominator) : null;
+    }
+
+    toNumber(): number {
+        return Number(this.numerator) / Number(this.denominator);
     }
 
     toString(): string {

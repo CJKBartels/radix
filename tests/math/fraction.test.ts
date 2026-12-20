@@ -156,3 +156,29 @@ describe('Fraction.toString', () => {
     expect(f(0n, 5n).toString()).toBe('0')
   })
 })
+
+describe('Fraction.sqrt', () => {
+  it('finds exact roots', () => {
+    expect(new Fraction(0n).sqrt()?.toString()).toBe('0')
+    expect(new Fraction(1n).sqrt()?.toString()).toBe('1')
+    expect(new Fraction(9n, 4n).sqrt()?.toString()).toBe('3/2')
+  })
+
+  it('stays exact for numbers too big for a JavaScript number', () => {
+    const big = 12345678901234567890n
+    expect(new Fraction(big * big).sqrt()?.toString()).toBe(big.toString())
+    expect(new Fraction(big * big + 1n).sqrt()).toBeNull()
+  })
+
+  it('returns null when the root is not a fraction or not real', () => {
+    expect(new Fraction(2n).sqrt()).toBeNull()
+    expect(new Fraction(4n, 3n).sqrt()).toBeNull()
+    expect(new Fraction(-4n).sqrt()).toBeNull()
+  })
+})
+
+describe('Fraction.toNumber', () => {
+  it('converts to the nearest decimal', () => {
+    expect(new Fraction(-1n, 4n).toNumber()).toBe(-0.25)
+  })
+})
