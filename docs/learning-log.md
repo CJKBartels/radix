@@ -3,6 +3,15 @@
 Design decisions and lessons from working in this codebase.
 Newest entries at the top.
 
+## 2026-12-21 — Math input: MathLive
+
+- **Tags:** research-input, choice-frontend, limits
+- **Task:** decide how users type equations.
+- **Decision:** MathLive, an input field that shows math as it is typed. It was chosen for user convenience: fractions and exponents look like they do on paper. Its ASCII text output goes to the existing math.js converter, which first fixes two differences. Whole fractions get their own brackets, because math.js read `(3)/(2)^2` as 3/4 instead of 9/4. A lone letter before a bracket gets a `*`, because math.js read `x(x+1)` as a function call. Checked in the browser: `(1)/(2)x=3` gives 6, `x(x+1)=6` gives 2 and -3, and `sqrt(x)=2` is rejected with a message.
+- **Alternatives considered:** a plain text box (users would have to write fractions and exponents as code). MathLive's MathML output (math.js can't read it, and it left out the multiplication sign when the brackets were auto-sizing).
+- **Lesson:** the same text can mean different things to two programs. On screen, a fraction bar groups what's above and below it. Plain text loses that grouping, so it has to be put back where the two programs meet.
+- **Revisit:** if MathLive writes other text that math.js misreads. Each fix belongs in the converter's `prepare` step.
+
 ## 2026-12-20 — Solver results: labelled kinds at two levels
 
 - **Tags:** design, limits
@@ -43,7 +52,7 @@ Newest entries at the top.
 
 - **Tags:** choice-parser, research-input
 - **Task:** finalize the parser choice that the 2026-10-02 entry left tentative.
-- **Decision:** math.js with `number: 'Fraction'`. It had already passed every test input in the 2026-10-02 spike: `2x`, `3(x+1)`, `^`, exact decimals, and `=` (handled by splitting the text on it). A Compute Engine spike was started (`spikes/compute_engine/try.js`) but never run against those inputs.
+- **Decision:** math.js with `number: 'Fraction'`. It had already passed every test input in the 2026-10-02 spike: `2x`, `3(x+1)`, `^`, exact decimals, and `=` (handled by splitting the text on it). A Compute Engine spike was started (`spikes/compute_engine/try.js`) but never run against those inputs. (The spike was deleted on 2026-12-21.)
 - **Alternatives considered:** Compute Engine was not compared, because the project is behind schedule. math.js already met every requirement, so a comparison could only confirm it or turn up something slightly nicer. It couldn't unblock anything. Other libraries: see the 2026-10-02 entry.
 - **Lesson:** once one option passes every requirement, more comparison only pays off if its result could change the decision. Choosing the first option that's good enough, instead of searching for the best, is called *satisficing*.
 - **Revisit:** if the converter runs into a math.js tree it can't handle. The paper should say plainly that Compute Engine wasn't compared. The converter keeps math.js's tree types out of the rest of the code (the *anti-corruption layer*), so switching parsers later only means rewriting the converter.

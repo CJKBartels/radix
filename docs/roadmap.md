@@ -2,14 +2,14 @@
 
 Build order for the polynomial solver. Phases follow dependencies (what has to exist before what) and risk (uncertain work early). This replaces the topic-based order in the proposal's outline.
 
-**Current phase:** 3. The walking skeleton works; what's left is deciding how users enter math (see open questions). Derivative and GCD move to phase 5, where they're first needed.
+**Current phase:** 4. Every one-variable polynomial should get at least an approximate answer.
 
 **Every phase:** write tests alongside the code, and add a `/log` entry for each design decision. The final paper is assembled from the learning log.
 
 ## Open questions
 
 - **Why build a solver when libraries (Compute Engine, math.js) already solve polynomials?** Write a one-to-two sentence answer for the paper's introduction and the defense.
-- **How do users enter math:** a plain text box, or a visual editor like MathLive? This is half of the rubric's research category. Decide by the end of phase 3.
+- ✅ **How users enter math:** MathLive, a visual editor. See the learning log entry "Math input: MathLive".
 - ✅ **Keeping repeat counts** (tentative): square-free decomposition, solving each part once. See the learning log entry "Repeat counts: square-free decomposition".
 - **Nested radicals and the cubic formula:** decide together, since they share the simplifier cost. Until then, substitution tricks stay limited to answers in shapes we already handle.
 
@@ -32,9 +32,10 @@ Build order for the polynomial solver. Phases follow dependencies (what has to e
 - ✅ `Polynomial`: add, multiply, raise to a power, degree, divide with remainder. Coefficients are reached only through `Fraction` functions, so approximate coefficients can be swapped in later for back-substitution.
 - ✅ Converter: parser tree → `Polynomial` (expands each side, then moves everything to one side). See the learning log entry "Converter: equation text to one Polynomial".
 
-## Phase 3 — Walking skeleton
+## Phase 3 — Walking skeleton ✅
 
 - ✅ A minimal Vue page: type an equation → parse → convert → solve linear and quadratic in one variable → display the answer.
+- ✅ MathLive editor in place of the plain text box.
 - Rough, but connected from input box to displayed answer. Every later phase adds to a working app.
 
 ## Phase 4 — One variable, approximate
