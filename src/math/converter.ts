@@ -27,9 +27,51 @@ export function parseEquation(text: string): Polynomial {
         throw new Error(sides.length === 1 ? 'Nothing to solve' : "Nothing on one side of '='")
     }
 
-    const left = toPolynomial(math.parse(sides[0]))
-    const right = sides.length === 2 ? toPolynomial(math.parse(sides[1])) : Polynomial.zeroPolynomial()
+    const [left, right = Polynomial.zeroPolynomial()] = sides.map(side => toPolynomial(math.parse(prepare(side))))
     return left.subtract(right)
+}
+
+// Rewrites text that math.js would read differently from how it looks on screen.
+function prepare(text: string): string {
+    return wrapFractions(addTimesAfterVariables(text))
+}
+
+// x(x + 1) becomes x*(x + 1), because math.js would call a function named x.
+// Only single letters, with an optional subscript like x_1, so that sqrt(x) stays a function.
+function addTimesAfterVariables(text: string): string {
+    return text.replace(/(?<![A-Za-z_])([A-Za-z](?:_\w+)?)\s*\(/g, '$1*(')
+}
+
+// (3)/(2)^2 becomes ((3)/(2))^2. MathLive writes every fraction as (top)/(bottom), and math.js would apply
+// whatever follows to the bottom only.
+function wrapFractions(text: string): string {
+    const before = new Map<number, string>()
+    const after = new Map<number, string>()
+
+    for (let i = 0; i < text.length; i++) {
+        if (text.slice(i - 1, i + 2) !== ')/(') continue
+
+        const start = matchingBracket(text, i - 1, -1)
+        const end = matchingBracket(text, i + 1, 1)
+        // In x^(10)/(2), the (10) is an exponent, not the top of a fraction.
+        if (start === -1 || end === -1 || text[start - 1] === '^') continue
+
+        before.set(start, (before.get(start) ?? '') + '(')
+        after.set(end, (after.get(end) ?? '') + ')')
+    }
+
+    return text.split('').map((char, i) => (before.get(i) ?? '') + char + (after.get(i) ?? '')).join('')
+}
+
+// Index of the bracket that pairs with the one at `from`, or -1. `step` is 1 to search right, -1 to search left.
+function matchingBracket(text: string, from: number, step: 1 | -1): number {
+    let depth = 0
+    for (let i = from; i >= 0 && i < text.length; i += step) {
+        if (text[i] === '(') depth += step
+        if (text[i] === ')') depth -= step
+        if (depth === 0) return i
+    }
+    return -1
 }
 
 function toPolynomial(node: MathNode): Polynomial {
@@ -61,7 +103,6 @@ function toPolynomial(node: MathNode): Polynomial {
         }
     }
 
-    // x(x + 1) also ends up here: math.js reads it as calling a function named x.
     throw new Error(`Unsupported: ${show(node)}`)
 }
 

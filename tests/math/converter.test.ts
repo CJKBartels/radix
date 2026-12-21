@@ -172,8 +172,55 @@ describe('parseEquation: unsupported input (allowlist)', () => {
     expect(() => parseEquation('true')).toThrow('Unsupported')
   })
 
-  it('rejects x(x + 1), which math.js reads as a function named x', () => {
-    // Known limit for now: the user has to type x*(x + 1).
-    expect(() => parseEquation('x(x + 1)')).toThrow('Unsupported: x(x + 1)')
+  it('does not mistake a function name for a variable', () => {
+    expect(() => parseEquation('sqrt(x) = 2')).toThrow('Unsupported: sqrt(x)')
+    expect(() => parseEquation('sqrt(x)(1)/(2)')).toThrow('Unsupported: sqrt(x)')
+  })
+})
+
+// The inputs are what MathLive's 'ascii-math' output really looks like.
+describe('parseEquation: text from MathLive', () => {
+  it('multiplies a variable by a bracket', () => {
+    expectTerms('x(x+1)', [['1', { x: 2 }], ['1', { x: 1 }]])
+    expectTerms('2x(x+1)', [['2', { x: 2 }], ['2', { x: 1 }]])
+    expectTerms('x_1(x_1+1)', [['1', { x_1: 2 }], ['1', { x_1: 1 }]])
+  })
+
+  it('multiplies a fraction by what follows it', () => {
+    expectTerms('(1)/(2)x', [['1/2', { x: 1 }]])
+    expectTerms('(1)/(2)x^2', [['1/2', { x: 2 }]])
+    expectTerms('(1)/(2)(4)', [['2', {}]])
+    expectTerms('(x)/(2)(x)/(3)', [['1/6', { x: 2 }]])
+  })
+
+  it('raises the whole fraction to a power', () => {
+    expectTerms('(3)/(2)^2', [['9/4', {}]])
+    expectTerms('-(3)/(2)^2', [['-9/4', {}]])
+    expectTerms('((3)/(2))^2', [['9/4', {}]])
+  })
+
+  it('handles what comes before a fraction', () => {
+    expectTerms('x(1)/(2)', [['1/2', { x: 1 }]])
+    expectTerms('x^(10)(1)/(2)', [['1/2', { x: 10 }]])
+  })
+
+  it('handles fractions inside fractions', () => {
+    expectTerms('((1)/(2))/(3)x', [['1/6', { x: 1 }]])
+    expectTerms('(1)/((1)/(2))x', [['2', { x: 1 }]])
+    expectTerms('(x(x+1))/(2)', [['1/2', { x: 2 }], ['1/2', { x: 1 }]])
+  })
+
+  it('still rejects a variable on the bottom', () => {
+    expect(() => parseEquation('(1)/(2x)=1')).toThrow('Can only divide by a number')
+  })
+
+  it('does not treat an exponent as the top of a fraction', () => {
+    expectTerms('x^(10)/(2)', [['1/2', { x: 10 }]])
+  })
+
+  it('reports unmatched brackets and empty boxes as errors', () => {
+    expect(() => parseEquation('(1)/(2')).toThrow()
+    expect(() => parseEquation('1)/(2)')).toThrow()
+    expect(() => parseEquation('(1)/(())')).toThrow()
   })
 })
