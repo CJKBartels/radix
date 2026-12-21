@@ -1,10 +1,16 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, useTemplateRef } from 'vue'
+import { MathfieldElement } from 'mathlive'
+import 'mathlive/fonts.css'
 import { formatResult } from './formatResult'
 import { parseEquation } from './math/converter'
 import { solve } from './math/solve'
 
-const equation = ref('')
+// null stops MathLive from fetching its own copies: fonts.css already loads the fonts, and no sounds are wanted.
+MathfieldElement.fontsDirectory = null
+MathfieldElement.soundsDirectory = null
+
+const field = useTemplateRef<MathfieldElement>('field')
 const answers = ref<string[]>([])
 const error = ref('')
 
@@ -12,7 +18,7 @@ function submit() {
   answers.value = []
   error.value = ''
   try {
-    answers.value = formatResult(solve(parseEquation(equation.value)))
+    answers.value = formatResult(solve(parseEquation(field.value?.getValue('ascii-math') ?? '')))
   } catch (e) {
     error.value = e instanceof Error ? e.message : String(e)
   }
@@ -23,13 +29,11 @@ function submit() {
   <main>
     <h1>Polynomial Solver</h1>
     <form @submit.prevent="submit">
-      <label for="equation">Equation</label>
-      <input
-        id="equation"
-        v-model="equation"
-        placeholder="x^2 = 4"
-        autocomplete="off"
-      >
+      <math-field
+        ref="field"
+        aria-label="Equation"
+        @keydown.enter.prevent="submit"
+      />
       <button type="submit">
         Solve
       </button>
@@ -53,3 +57,12 @@ function submit() {
     </p>
   </main>
 </template>
+
+<style scoped>
+math-field {
+  display: block;
+  max-width: 30rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+</style>
