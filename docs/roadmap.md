@@ -50,6 +50,7 @@ Build order for the polynomial solver. Phases follow dependencies (what has to e
 - Square-free decomposition (keeps repeat counts; compare with Yun's algorithm), fraction roots (rational root theorem), factoring found roots out, exact radical output, factored-form display.
 - Substitution tricks (`y = x^2`), limited to answers in shapes we already handle.
 - Logic that decides whether an exact answer is possible.
+- Consider Sturm's theorem to count real roots exactly, as a check on phase 4's cutoff for when a root counts as real.
 - Exact/approximate toggle, with tests that both modes agree.
 
 ## Phase 6 — Linear systems

@@ -3,6 +3,15 @@
 Design decisions and lessons from working in this codebase.
 Newest entries at the top.
 
+## 2026-12-22 — Complex numbers: our own class
+
+- **Tags:** design, limits
+- **Task:** choose how to store complex numbers for Muller's Method, which finds approximate roots.
+- **Decision:** our own immutable `Complex` class, with decimal real and imaginary parts. Decimals fit because Muller takes a square root at every step, which `Fraction` can't hold, and its roots are approximate anyway. Division and square root are arranged to avoid overflow and lost digits. Checked: `(1e300 + 1e300i)` divided by itself gives 1, and the square root of `1e10 + i` keeps its small imaginary part.
+- **Alternatives considered:** math.js's `Complex` (would spread math.js beyond `converter.ts`, and our own class maps more directly onto C++'s `std::complex` if a solver is ported). `Fraction` parts (can't hold most square roots).
+- **Lesson:** two formulas can be equal on paper but not in decimals. Choosing the one that avoids losing digits is called *numerical stability*.
+- **Revisit:** when a computed root should count as real. The plan is a relative cutoff: treat the root as real when its imaginary part is tiny compared to the root's size. In phase 5, consider Sturm's theorem, which counts the real roots exactly from the fraction coefficients, as a check on the cutoff. It needs the derivative, which is built in that phase.
+
 ## 2026-12-21 — Math input: MathLive
 
 - **Tags:** research-input, choice-frontend, limits
